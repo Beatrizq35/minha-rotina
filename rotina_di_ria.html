@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rotina • Rotina Diária</title>
+    <!-- PWA / iOS Meta Tags -->
+    <meta name="theme-color" content="#2B1B4E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Minha Rotina">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link id="dynamic-favicon" rel="icon" type="image/png">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180">
+    <link id="dynamic-manifest" rel="manifest">
+    <!-- Dynamic PNG Icon & Web App Manifest Generator (Canvas -> Base64 PNG) -->
+    <script>
+        (function generateAppIconsAndManifest() {
+            function drawRoundedRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            function renderIconPNG(size) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const s = size / 512;
+
+                // Fundo roxo escuro institucional (#2B1B4E) com cantos arredondados
+                drawRoundedRect(ctx, 0, 0, size, size, 112 * s);
+                ctx.fillStyle = '#2B1B4E';
+                ctx.fill();
+
+                // Sutil brilho radial no topo para profundidade
+                const grad = ctx.createRadialGradient(256 * s, 90 * s, 20 * s, 256 * s, 256 * s, 320 * s);
+                grad.addColorStop(0, 'rgba(138, 101, 194, 0.22)');
+                grad.addColorStop(1, 'rgba(43, 27, 78, 0)');
+                drawRoundedRect(ctx, 0, 0, size, size, 112 * s);
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // Cartão interno sutil representando a lista de rotina
+                drawRoundedRect(ctx, 88 * s, 96 * s, 336 * s, 320 * s, 44 * s);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(229, 219, 244, 0.16)';
+                ctx.lineWidth = 4 * s;
+                ctx.stroke();
+
+                // Linhas horizontais minimalistas em lavanda/branco suave
+                ctx.lineCap = 'round';
+
+                // Linha 1
+                ctx.beginPath();
+                ctx.arc(146 * s, 172 * s, 11 * s, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(241, 236, 248, 0.55)';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(182 * s, 172 * s);
+                ctx.lineTo(356 * s, 172 * s);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.lineWidth = 22 * s;
+                ctx.stroke();
+
+                // Linha 2
+                ctx.beginPath();
+                ctx.arc(146 * s, 248 * s, 11 * s, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(229, 219, 244, 0.45)';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(182 * s, 248 * s);
+                ctx.lineTo(318 * s, 248 * s);
+                ctx.strokeStyle = 'rgba(229, 219, 244, 0.65)';
+                ctx.lineWidth = 22 * s;
+                ctx.stroke();
+
+                // Linha 3 (mais curta para dar espaço ao selo de check)
+                ctx.beginPath();
+                ctx.arc(146 * s, 324 * s, 11 * s, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(229, 219, 244, 0.35)';
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(182 * s, 324 * s);
+                ctx.lineTo(266 * s, 324 * s);
+                ctx.strokeStyle = 'rgba(229, 219, 244, 0.45)';
+                ctx.lineWidth = 22 * s;
+                ctx.stroke();
+
+                // Selo circular lilás (#8A65C2) com sombra suave
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+                ctx.shadowBlur = 22 * s;
+                ctx.shadowOffsetY = 10 * s;
+                ctx.beginPath();
+                ctx.arc(348 * s, 344 * s, 88 * s, 0, Math.PI * 2);
+                ctx.fillStyle = '#8A65C2';
+                ctx.fill();
+                ctx.restore();
+
+                // Borda fina branca/lilás claro no selo
+                ctx.beginPath();
+                ctx.arc(348 * s, 344 * s, 88 * s, 0, Math.PI * 2);
+                ctx.strokeStyle = '#E5DBF4';
+                ctx.lineWidth = 6 * s;
+                ctx.stroke();
+
+                // Check mark branco nítido
+                ctx.beginPath();
+                ctx.moveTo(308 * s, 346 * s);
+                ctx.lineTo(336 * s, 374 * s);
+                ctx.lineTo(392 * s, 314 * s);
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 24 * s;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+
+                return canvas.toDataURL('image/png');
+            }
+
+            try {
+                const icon180 = renderIconPNG(180);
+                const icon512 = renderIconPNG(512);
+
+                const favEl = document.getElementById('dynamic-favicon');
+                if (favEl) favEl.href = icon180;
+
+                const appleEl = document.getElementById('dynamic-apple-icon');
+                if (appleEl) appleEl.href = icon180;
+
+                const manifest = {
+                    name: 'Minha Rotina',
+                    short_name: 'Rotina',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#FAF9F7',
+                    theme_color: '#2B1B4E',
+                    icons: [
+                        { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestEl = document.getElementById('dynamic-manifest');
+                if (manifestEl) {
+                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                    manifestEl.href = URL.createObjectURL(blob);
+                }
+            } catch (e) {
+                console.warn('Não foi possível gerar o ícone PNG dinâmico:', e);
+            }
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bg: '#FAF9F7',
+                        surface: '#FFFFFF',
+                        borderSubtle: '#E6E3EA',
+                        primary: {
+                            DEFAULT: '#2B1B4E',
+                            light: '#3E2A6B',
+                            soft: '#F0EDF5'
+                        },
+                        tealBrand: {
+                            DEFAULT: '#1E8A96',
+                            dark: '#166D77',
+                            soft: '#E6F4F5'
+                        },
+                        lilac: {
+                            DEFAULT: '#8A65C2',
+                            border: '#9B7EC9',
+                            soft: '#F1ECF8',
+                            badge: '#E5DBF4',
+                            text: '#3E2A6E',
+                            badgeText: '#4A2E7A'
+                        },
+                        accentYellow: {
+                            DEFAULT: '#F5C542',
+                            soft: '#FEF8E3'
+                        },
+                        accentCoral: {
+                            DEFAULT: '#D9534F',
+                            soft: '#FBEAEA'
+                        },
+                        textMain: '#241A36',
+                        textMuted: '#6B647A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F7;
+            color: #241A36;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Custom Scrollbar for horizontal date strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .task-card {
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .task-done-title {
+            text-decoration: line-through;
+            color: #3E2A6E;
+        }
+        /* Smooth transitions */
+        .modal-enter {
+            animation: modalFadeIn 0.2s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-primary text-white shadow-md">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center border border-white/15">
+                    <i data-lucide="calendar-check-2" class="w-5 h-5 text-accentYellow"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">Minha Rotina</h1>
+                    <p class="text-[11px] text-white/75 font-medium">Organização Diária</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-xl">
+                <button onclick="switchTab('hoje')" data-tab="hoje" class="nav-btn-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Hoje</button>
+                <button onclick="switchTab('templates')" data-tab="templates" class="nav-btn-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Templates</button>
+                <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Resumo</button>
+            </nav>
+
+            <!-- Quick Action Header -->
+            <button onclick="openSaveDayTemplateModal()" title="Salvar dia como template" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-1.5 text-xs font-medium">
+                <i data-lucide="bookmark-plus" class="w-4 h-4 text-accentYellow"></i>
+                <span class="hidden sm:inline">Salvar Dia</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5 space-y-5">
+
+        <!-- Toast / Notification Banner -->
+        <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-primary text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 border border-white/10">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-lilac"></i>
+            <span id="toast-msg">Salvo com sucesso!</span>
+        </div>
+
+        <!-- ==================== TAB 1: HOJE ==================== -->
+        <section id="tab-hoje" class="space-y-5">
+            <!-- Week / Date Selector Card -->
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <button onclick="shiftWeek(-7)" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted hover:text-primary transition-colors" aria-label="Semana anterior">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="text-center">
+                        <h2 id="current-month-label" class="text-sm font-bold text-primary capitalize">Dezembro 2026</h2>
+                        <button onclick="goToToday()" class="text-[11px] font-semibold text-tealBrand hover:underline">Voltar para hoje</button>
+                    </div>
+                    <button onclick="shiftWeek(7)" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted hover:text-primary transition-colors" aria-label="Próxima semana">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- 7 Days Strip -->
+                <div id="date-strip" class="grid grid-cols-7 gap-1.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2.5">
+                    <div>
+                        <p class="text-xs font-semibold text-textMuted uppercase tracking-wider">Progresso do dia</p>
+                        <h3 id="selected-date-title" class="text-base font-bold text-textMain capitalize">Terça-feira, 29</h3>
+                    </div>
+                    <div class="text-right">
+                        <span id="progress-text" class="text-lg font-extrabold text-lilac tabular-nums">0/0</span>
+                        <p id="progress-pct" class="text-[11px] font-semibold text-textMuted tabular-nums">0% concluído</p>
+                    </div>
+                </div>
+                <div class="w-full h-3 bg-primary-soft rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-lilac rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button onclick="openTemplatePickerModal()" class="flex items-center justify-center gap-2 bg-primary hover:bg-primary-light text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all active:scale-[0.98]">
+                    <i data-lucide="layers" class="w-4 h-4 text-accentYellow"></i>
+                    <span>Do Template</span>
+                </button>
+                <button onclick="openExtraActivityModal()" class="flex items-center justify-center gap-2 bg-tealBrand hover:bg-tealBrand-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all active:scale-[0.98]">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                    <span>+ Atividade Extra</span>
+                </button>
+                <button onclick="openActivityModal()" class="flex items-center justify-center gap-2 bg-surface hover:bg-primary-soft text-primary border border-borderSubtle font-semibold py-2.5 px-4 rounded-xl text-sm transition-all active:scale-[0.98]">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Nova Tarefa</span>
+                </button>
+            </div>
+
+            <!-- Timeline / Tasks List -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-sm font-bold text-primary flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-tealBrand"></i>
+                        Linha do Tempo
+                    </h3>
+                    <button onclick="sortDayByTime()" class="text-xs font-semibold text-textMuted hover:text-primary flex items-center gap-1 transition-colors">
+                        <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                        Ordenar por horário
+                    </button>
+                </div>
+
+                <div id="timeline-list" class="space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: TEMPLATES ==================== -->
+        <section id="tab-templates" class="hidden space-y-6">
+            <!-- Day Templates Section -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-primary">Templates de Dia Inteiro</h2>
+                        <p class="text-xs text-textMuted">Aplique uma rotina inteira ao dia selecionado com 1 clique.</p>
+                    </div>
+                    <button onclick="openSaveDayTemplateModal()" class="text-xs font-semibold bg-primary-soft hover:bg-primary text-primary hover:text-white px-3 py-1.5 rounded-lg transition-colors">
+                        + Salvar dia atual
+                    </button>
+                </div>
+                <div id="day-templates-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Individual Activity Templates -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-primary">Banco de Atividades</h2>
+                        <p class="text-xs text-textMuted">Templates individuais organizados por categoria.</p>
+                    </div>
+                    <button onclick="openTemplateFormModal()" class="flex items-center gap-1.5 text-xs font-semibold bg-primary text-white hover:bg-primary-light px-3.5 py-2 rounded-xl transition-colors">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        Novo Template
+                    </button>
+                </div>
+
+                <div id="templates-by-category" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: RESUMO / SEMANA ==================== -->
+        <section id="tab-resumo" class="hidden space-y-5">
+            <!-- Weekly KPI Card -->
+            <div class="bg-primary text-white rounded-2xl p-5 shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-xs font-semibold text-white/70 uppercase tracking-wider">Visão Geral da Semana</p>
+                        <h2 id="week-range-label" class="text-lg font-bold">Resumo Semanal</h2>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-accentYellow"></i>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-white/10 rounded-xl p-3">
+                        <p id="stat-total" class="text-2xl font-extrabold tabular-nums">0</p>
+                        <p class="text-[11px] text-white/75 font-medium">Planejadas</p>
+                    </div>
+                    <div class="bg-lilac/30 border border-lilac/50 rounded-xl p-3">
+                        <p id="stat-done" class="text-2xl font-extrabold text-accentYellow tabular-nums">0</p>
+                        <p class="text-[11px] text-white/90 font-medium">Concluídas</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-3">
+                        <p id="stat-rate" class="text-2xl font-extrabold tabular-nums">0%</p>
+                        <p class="text-[11px] text-white/75 font-medium">Taxa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress by Category -->
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-primary flex items-center gap-2">
+                    <i data-lucide="pie-chart" class="w-4 h-4 text-tealBrand"></i>
+                    Progresso por Categoria (Semana)
+                </h3>
+                <div id="category-stats-list" class="space-y-3.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Backup & Data Management -->
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-primary flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4 text-tealBrand"></i>
+                    Backup e Dados (Local)
+                </h3>
+                <p class="text-xs text-textMuted">Todos os dados ficam salvos automaticamente neste navegador. Exporte um backup JSON para guardar ou transferir para outro dispositivo.</p>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                    <button onclick="exportDataJSON()" class="flex items-center gap-2 bg-primary text-white hover:bg-primary-light px-4 py-2 rounded-xl text-xs font-semibold transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Exportar JSON
+                    </button>
+                    <label class="flex items-center gap-2 bg-tealBrand-soft text-tealBrand hover:bg-tealBrand hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        Importar JSON
+                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
+                    </label>
+                    <button onclick="openResetConfirmModal()" class="flex items-center gap-2 bg-accentCoral-soft text-accentCoral hover:bg-accentCoral hover:text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors ml-auto">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Restaurar Padrão
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-borderSubtle px-2 py-2 flex items-center justify-around shadow-[0_-4px_16px_rgba(43,27,78,0.06)]">
+        <button onclick="switchTab('hoje')" data-tab="hoje" class="nav-btn-mobile flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span>Hoje</span>
+        </button>
+        <button onclick="switchTab('templates')" data-tab="templates" class="nav-btn-mobile flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors">
+            <i data-lucide="layout-template" class="w-5 h-5"></i>
+            <span>Templates</span>
+        </button>
+        <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-mobile flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors">
+            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+            <span>Resumo</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal Overlay Base -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-primary/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div id="modal-content" class="bg-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-borderSubtle max-h-[90vh] flex flex-col modal-enter overflow-hidden">
+            <!-- Injected dynamically -->
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION & INITIAL DATA ====================
+        const STORAGE_KEY = 'minha_rotina_diaria_v4';
+
+        const CATEGORIES = [
+            { id: 'estudos', name: 'Estudos', color: '#2B1B4E', bg: '#F0EDF5', icon: 'book-open' },
+            { id: 'trabalho', name: 'Trabalho & Projetos', color: '#1E8A96', bg: '#E6F4F5', icon: 'briefcase' },
+            { id: 'casa', name: 'Casa & Rotina', color: '#B47B00', bg: '#FEF8E3', icon: 'home' },
+            { id: 'pessoal', name: 'Pessoal & Bem-estar', color: '#6B4C9A', bg: '#F3EFFA', icon: 'sparkles' }
+        ];
+
+        const STATUS_MAP = {
+            pendente: { label: 'Pendente', bg: 'bg-accentYellow-soft', text: 'text-[#8C6800]', border: 'border-accentYellow/50' },
+            andamento: { label: 'Em andamento', bg: 'bg-primary-soft', text: 'text-primary', border: 'border-primary/20' },
+            concluida: { label: 'Concluída', bg: 'bg-lilac-badge', text: 'text-lilac-badgeText', border: 'border-lilac-border/50' }
+        };
+
+        const DEFAULT_TEMPLATES = [
+            // Estudos
+            { id: 't1', title: 'Aula / Palestra', category: 'estudos', startTime: '08:00', endTime: '10:00', notes: '' },
+            { id: 't2', title: 'Leitura e revisão', category: 'estudos', startTime: '14:00', endTime: '15:30', notes: '' },
+            { id: 't3', title: 'Exercícios / Prática', category: 'estudos', startTime: '19:00', endTime: '20:30', notes: '' },
+            { id: 't4', title: 'Organizar anotações', category: 'estudos', startTime: '20:30', endTime: '21:00', notes: '' },
+            // Trabalho & Projetos
+            { id: 't5', title: 'Foco em tarefa principal', category: 'trabalho', startTime: '09:00', endTime: '11:30', notes: '' },
+            { id: 't6', title: 'Reunião / Alinhamento', category: 'trabalho', startTime: '10:00', endTime: '11:00', notes: '' },
+            { id: 't7', title: 'Pesquisa e planejamento', category: 'trabalho', startTime: '14:00', endTime: '16:00', notes: '' },
+            { id: 't8', title: 'Revisão de entregas', category: 'trabalho', startTime: '16:00', endTime: '17:30', notes: '' },
+            // Casa & Rotina
+            { id: 't9', title: 'Cuidar dos pets', category: 'casa', startTime: '07:15', endTime: '07:35', notes: '' },
+            { id: 't10', title: 'Organização e limpeza', category: 'casa', startTime: '18:00', endTime: '18:45', notes: '' },
+            { id: 't11', title: 'Preparar refeição', category: 'casa', startTime: '12:00', endTime: '12:45', notes: '' },
+            { id: 't12', title: 'Compras / Mercado', category: 'casa', startTime: '17:30', endTime: '18:30', notes: '' },
+            // Pessoal & Bem-estar
+            { id: 't13', title: 'Pausa / Lanche', category: 'pessoal', startTime: '16:00', endTime: '16:20', notes: '' },
+            { id: 't14', title: 'Academia', category: 'pessoal', startTime: '18:00', endTime: '19:00', notes: 'Treino do dia / alongamento' },
+            { id: 't15', title: 'Atividade física', category: 'pessoal', startTime: '18:30', endTime: '19:30', notes: '' },
+            { id: 't16', title: 'Descanso / Tempo livre', category: 'pessoal', startTime: '20:30', endTime: '21:30', notes: '' },
+            { id: 't17', title: 'Hobbies / Lazer', category: 'pessoal', startTime: '21:30', endTime: '22:30', notes: '' }
+        ];
+
+        const DEFAULT_DAY_TEMPLATES = [
+            {
+                id: 'dt_ferias_pibic',
+                name: 'Férias + PIBIC',
+                description: 'Rotina de férias com academia pela manhã, caminhada, 3h de foco no PIBIC e 8h de sono (00:00 às 08:00).',
+                items: [
+                    { title: 'Manhã e Casa', category: 'casa', startTime: '08:00', endTime: '09:45', notes: 'Acordar sem pressa, café da manhã reforçado e cuidados da casa.' },
+                    { title: 'Caminhada até a academia', category: 'pessoal', startTime: '09:45', endTime: '10:00', notes: '15 min de deslocamento a pé.' },
+                    { title: 'Academia', category: 'pessoal', startTime: '10:00', endTime: '12:00', notes: 'Treino completo.' },
+                    { title: 'Caminhada de volta', category: 'pessoal', startTime: '12:00', endTime: '12:15', notes: '15 min retornando para casa.' },
+                    { title: 'Banho, Almoço e Descanso', category: 'pessoal', startTime: '12:15', endTime: '14:00', notes: 'Recuperar a energia pós-treino e descansar fora das telas.' },
+                    { title: 'Foco no PIBIC', category: 'trabalho', startTime: '14:00', endTime: '17:00', notes: 'Bloco de trabalho concentrado (3h).' },
+                    { title: 'Tarefas do dia a dia / Extras', category: 'casa', startTime: '17:00', endTime: '18:30', notes: 'Resolver pendências, organizar a casa ou finalizar algum detalhe rápido.' },
+                    { title: 'Jantar e Cuidados da noite', category: 'casa', startTime: '18:30', endTime: '20:00', notes: 'Jantar tranquilo e rotina da noite.' },
+                    { title: 'Tempo livre', category: 'pessoal', startTime: '20:00', endTime: '23:15', notes: 'Descanso, séries, jogos ou família.' },
+                    { title: 'Desacelerar e Dormir', category: 'pessoal', startTime: '23:15', endTime: '00:00', notes: 'Reduzir luzes e telas para dormir às 00:00 (8h de sono até 08:00).' }
+                ]
+            },
+            {
+                id: 'dt_completa',
+                name: 'Dia de Rotina Completa',
+                description: 'Equilíbrio entre estudos, trabalho, cuidados da casa e bem-estar.',
+                items: [
+                    { title: 'Cuidar dos pets', category: 'casa', startTime: '07:15', endTime: '07:35', notes: '' },
+                    { title: 'Aula / Palestra', category: 'estudos', startTime: '08:00', endTime: '10:00', notes: '' },
+                    { title: 'Foco em tarefa principal', category: 'trabalho', startTime: '10:30', endTime: '12:00', notes: '' },
+                    { title: 'Preparar refeição', category: 'casa', startTime: '12:00', endTime: '12:45', notes: '' },
+                    { title: 'Pesquisa e planejamento', category: 'trabalho', startTime: '14:00', endTime: '16:00', notes: '' },
+                    { title: 'Pausa / Lanche', category: 'pessoal', startTime: '16:00', endTime: '16:20', notes: '' },
+                    { title: 'Academia', category: 'pessoal', startTime: '18:00', endTime: '19:00', notes: 'Treino do dia / alongamento' }
+                ]
+            },
+            {
+                id: 'dt_foco',
+                name: 'Dia de Foco / Estudo',
+                description: 'Blocos dedicados a leitura, prática e revisão de conteúdos.',
+                items: [
+                    { title: 'Cuidar dos pets', category: 'casa', startTime: '08:00', endTime: '08:20', notes: '' },
+                    { title: 'Leitura e revisão', category: 'estudos', startTime: '09:00', endTime: '11:30', notes: '' },
+                    { title: 'Exercícios / Prática', category: 'estudos', startTime: '14:00', endTime: '16:30', notes: '' },
+                    { title: 'Organizar anotações', category: 'estudos', startTime: '16:30', endTime: '17:30', notes: '' },
+                    { title: 'Academia', category: 'pessoal', startTime: '18:00', endTime: '19:00', notes: 'Treino do dia / alongamento' },
+                    { title: 'Descanso / Tempo livre', category: 'pessoal', startTime: '19:30', endTime: '21:00', notes: '' }
+                ]
+            },
+            {
+                id: 'dt_foco',
+                name: 'Dia de Foco / Estudo',
+                description: 'Blocos dedicados a leitura, prática e revisão de conteúdos.',
+                items: [
+                    { title: 'Cuidar dos pets', category: 'casa', startTime: '08:00', endTime: '08:20', notes: '' },
+                    { title: 'Leitura e revisão', category: 'estudos', startTime: '09:00', endTime: '11:30', notes: '' },
+                    { title: 'Exercícios / Prática', category: 'estudos', startTime: '14:00', endTime: '16:30', notes: '' },
+                    { title: 'Organizar anotações', category: 'estudos', startTime: '16:30', endTime: '17:30', notes: '' },
+                    { title: 'Descanso / Tempo livre', category: 'pessoal', startTime: '19:00', endTime: '20:30', notes: '' }
+                ]
+            },
+            {
+                id: 'dt_leve',
+                name: 'Dia Leve / Fim de Semana',
+                description: 'Organização tranquila da casa e foco em descanso e lazer.',
+                items: [
+                    { title: 'Cuidar dos pets', category: 'casa', startTime: '09:00', endTime: '09:30', notes: '' },
+                    { title: 'Organização e limpeza', category: 'casa', startTime: '10:00', endTime: '11:30', notes: '' },
+                    { title: 'Compras / Mercado', category: 'casa', startTime: '15:00', endTime: '16:30', notes: '' },
+                    { title: 'Hobbies / Lazer', category: 'pessoal', startTime: '19:00', endTime: '21:00', notes: '' }
+                ]
+            }
+        ];
+
+        // ==================== STATE MANAGEMENT ====================
+        let state = {
+            activeTab: 'hoje',
+            selectedDate: getLocalDateISO(new Date()),
+            weekAnchorDate: getLocalDateISO(new Date()),
+            days: {},         // { 'YYYY-MM-DD': [ { id, title, category, startTime, endTime, status, notes } ] }
+            templates: [],
+            dayTemplates: []
+        };
+
+        function getLocalDateISO(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseISODate(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function uid() {
+            return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        function getCategory(catId) {
+            return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.days = parsed.days || {};
+                    state.templates = parsed.templates && parsed.templates.length ? parsed.templates : [...DEFAULT_TEMPLATES];
+                    state.dayTemplates = parsed.dayTemplates && parsed.dayTemplates.length ? parsed.dayTemplates : [...DEFAULT_DAY_TEMPLATES];
+                } else {
+                    seedInitialData();
+                }
+            } catch (e) {
+                console.error('Erro ao carregar localStorage:', e);
+                seedInitialData();
+            }
+        }
+
+        function seedInitialData() {
+            state.templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+            state.dayTemplates = JSON.parse(JSON.stringify(DEFAULT_DAY_TEMPLATES));
+            const today = getLocalDateISO(new Date());
+            const feriasTemplate = DEFAULT_DAY_TEMPLATES.find(d => d.id === 'dt_ferias_pibic');
+            state.days = {
+                [today]: feriasTemplate.items.map(item => ({
+                    id: uid(),
+                    title: item.title,
+                    category: item.category,
+                    startTime: item.startTime,
+                    endTime: item.endTime,
+                    status: 'pendente',
+                    notes: item.notes
+                }))
+            };
+            saveState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    days: state.days,
+                    templates: state.templates,
+                    dayTemplates: state.dayTemplates
+                }));
+            } catch (e) {
+                console.error('Erro ao salvar localStorage:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        // ==================== NAVIGATION ====================
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['hoje', 'templates', 'resumo'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+            });
+
+            // Desktop nav styling
+            document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.className = `nav-btn-desktop px-4 py-1.5 rounded-lg text-sm font-semibold transition-all ${active ? 'bg-white text-primary shadow-sm' : 'text-white/80 hover:text-white'}`;
+            });
+
+            // Mobile nav styling
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.className = `nav-btn-mobile flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors ${active ? 'text-primary bg-primary-soft' : 'text-textMuted hover:text-primary'}`;
+            });
+
+            renderAll();
+        }
+
+        // ==================== DATE HELPERS ====================
+        function getWeekDates(anchorISO) {
+            const anchor = parseISODate(anchorISO);
+            const day = anchor.getDay(); // 0=Dom
+            const mondayOffset = day === 0 ? -6 : 1 - day;
+            const start = new Date(anchor);
+            start.setDate(anchor.getDate() + mondayOffset);
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(start);
+                d.setDate(start.getDate() + i);
+                dates.push(d);
+            }
+            return dates;
+        }
+
+        function shiftWeek(days) {
+            const anchor = parseISODate(state.weekAnchorDate);
+            anchor.setDate(anchor.getDate() + days);
+            state.weekAnchorDate = getLocalDateISO(anchor);
+            renderDateStrip();
+            if (state.activeTab === 'resumo') renderSummary();
+        }
+
+        function goToToday() {
+            const today = getLocalDateISO(new Date());
+            state.selectedDate = today;
+            state.weekAnchorDate = today;
+            renderAll();
+        }
+
+        function selectDate(iso) {
+            state.selectedDate = iso;
+            renderAll();
+        }
+
+        // ==================== RENDERING ====================
+        function renderAll() {
+            renderDateStrip();
+            renderHoje();
+            renderTemplates();
+            renderSummary();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderDateStrip() {
+            const strip = document.getElementById('date-strip');
+            const weekDates = getWeekDates(state.weekAnchorDate);
+            const todayISO = getLocalDateISO(new Date());
+            const dayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+            const monthLabel = weekDates[3].toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            document.getElementById('current-month-label').textContent = monthLabel;
+
+            strip.innerHTML = weekDates.map(d => {
+                const iso = getLocalDateISO(d);
+                const isSelected = iso === state.selectedDate;
+                const isToday = iso === todayISO;
+                const tasks = state.days[iso] || [];
+                const doneCount = tasks.filter(t => t.status === 'concluida').length;
+
+                let dotHtml = '';
+                if (tasks.length > 0) {
+                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full ${doneCount === tasks.length ? 'bg-lilac' : (isSelected ? 'bg-accentYellow' : 'bg-primary/40')}"></span>`;
+                } else {
+                    dotHtml = `<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>`;
+                }
+
+                return `
+                    <button onclick="selectDate('${iso}')" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all border ${
+                        isSelected
+                            ? 'bg-primary text-white border-primary shadow-sm'
+                            : isToday
+                                ? 'bg-tealBrand-soft text-primary border-tealBrand/40 font-bold'
+                                : 'bg-transparent text-textMain border-transparent hover:bg-primary-soft'
+                    }">
+                        <span class="text-[10px] font-semibold uppercase ${isSelected ? 'text-white/80' : 'text-textMuted'}">${dayNames[d.getDay()]}</span>
+                        <span class="text-sm font-bold tabular-nums my-0.5">${d.getDate()}</span>
+                        ${dotHtml}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderHoje() {
+            const selDateObj = parseISODate(state.selectedDate);
+            const dateTitle = selDateObj.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' });
+            document.getElementById('selected-date-title').textContent = dateTitle;
+
+            const tasks = state.days[state.selectedDate] || [];
+            const total = tasks.length;
+            const done = tasks.filter(t => t.status === 'concluida').length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('progress-text').textContent = `${done}/${total}`;
+            document.getElementById('progress-pct').textContent = `${pct}% concluído`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const list = document.getElementById('timeline-list');
+            if (tasks.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-surface border border-dashed border-borderSubtle rounded-2xl p-8 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-primary-soft text-primary mx-auto flex items-center justify-center">
+                            <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-primary">Nenhuma atividade para este dia</p>
+                            <p class="text-xs text-textMuted mt-0.5">Adicione do template, aplique um dia pronto ou crie uma tarefa.</p>
+                        </div>
+                        <button onclick="openTemplatePickerModal()" class="inline-flex items-center gap-1.5 bg-tealBrand text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-tealBrand-dark transition-colors">
+                            <i data-lucide="layers" class="w-4 h-4"></i> Adicionar do Template
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = tasks.map((task, idx) => {
+                const cat = getCategory(task.category);
+                const st = STATUS_MAP[task.status] || STATUS_MAP.pendente;
+                const isDone = task.status === 'concluida';
+                const isInProgress = task.status === 'andamento';
+
+                const cardStateClasses = isDone
+                    ? 'bg-lilac-soft border-lilac-border border-l-4 border-l-lilac shadow-sm'
+                    : isInProgress
+                        ? 'bg-[#FFFDF5] border-accentYellow border-l-4 border-l-accentYellow shadow-sm'
+                        : 'bg-surface border-borderSubtle hover:border-primary/30 shadow-sm';
+
+                return `
+                    <div class="task-card border rounded-2xl p-3.5 flex items-start gap-3 ${cardStateClasses}">
+                        <!-- Checkbox Toggle -->
+                        <button onclick="toggleTaskDone('${task.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+                            isDone ? 'bg-lilac border-lilac text-white' : 'border-borderSubtle hover:border-lilac bg-white'
+                        }" aria-label="Marcar como concluída">
+                            ${isDone ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+                        </button>
+
+                        <!-- Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-xs font-bold tabular-nums text-primary bg-primary-soft px-2 py-0.5 rounded-md">
+                                    ${task.startTime || '--:--'}${task.endTime ? ' – ' + task.endTime : ''}
+                                </span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1" style="background-color: ${cat.bg}; color: ${cat.color};">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${cat.color};"></span>
+                                    ${cat.name}
+                                </span>
+                                <button onclick="cycleTaskStatus('${task.id}')" title="Clique para mudar o status" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md border ${st.bg} ${st.text} ${st.border} transition-colors">
+                                    ${st.label}
+                                </button>
+                            </div>
+
+                            <h4 class="text-sm font-bold leading-snug ${isDone ? 'task-done-title' : 'text-textMain'}">${escapeHtml(task.title)}</h4>
+                            ${task.notes ? `<p class="text-xs ${isDone ? 'text-lilac-text/80' : 'text-textMuted'} mt-1 leading-relaxed">${escapeHtml(task.notes)}</p>` : ''}
+                        </div>
+
+                        <!-- Actions (Reorder / Edit / Delete) -->
+                        <div class="flex flex-col sm:flex-row items-center gap-0.5 flex-shrink-0">
+                            <div class="flex sm:flex-col gap-0.5">
+                                <button onclick="moveTask(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1 rounded-md text-textMuted hover:text-primary hover:bg-primary-soft disabled:opacity-25 disabled:pointer-events-none" title="Subir">
+                                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="moveTask(${idx}, 1)" ${idx === tasks.length - 1 ? 'disabled' : ''} class="p-1 rounded-md text-textMuted hover:text-primary hover:bg-primary-soft disabled:opacity-25 disabled:pointer-events-none" title="Descer">
+                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            <button onclick="openActivityModal('${task.id}')" class="p-1.5 rounded-lg text-textMuted hover:text-primary hover:bg-primary-soft" title="Editar">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteTask('${task.id}')" class="p-1.5 rounded-lg text-textMuted hover:text-accentCoral hover:bg-accentCoral-soft" title="Excluir">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTemplates() {
+            // Day Templates
+            const dtGrid = document.getElementById('day-templates-grid');
+            dtGrid.innerHTML = state.dayTemplates.map(dt => `
+                <div class="bg-surface border border-borderSubtle rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 hover:border-tealBrand/50 transition-colors">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-sm font-bold text-primary">${escapeHtml(dt.name)}</h3>
+                            <button onclick="deleteDayTemplate('${dt.id}')" class="text-textMuted hover:text-accentCoral p-1 rounded-lg hover:bg-accentCoral-soft" title="Excluir template de dia">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-textMuted mt-1">${escapeHtml(dt.description || `${dt.items.length} atividades configuradas.`)}</p>
+                        <div class="flex flex-wrap gap-1 mt-2.5">
+                            ${dt.items.slice(0, 4).map(it => {
+                                const c = getCategory(it.category);
+                                return `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded" style="background:${c.bg}; color:${c.color}">${escapeHtml(it.title)}</span>`;
+                            }).join('')}
+                            ${dt.items.length > 4 ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-primary-soft text-primary">+${dt.items.length - 4}</span>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="applyDayTemplate('${dt.id}')" class="w-full flex items-center justify-center gap-1.5 bg-tealBrand-soft hover:bg-tealBrand text-tealBrand-dark hover:text-white font-semibold py-2 rounded-xl text-xs transition-colors">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                        Aplicar ao dia selecionado
+                    </button>
+                </div>
+            `).join('');
+
+            // Individual Templates grouped by Category
+            const container = document.getElementById('templates-by-category');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const items = state.templates.filter(t => t.category === cat.id);
+                return `
+                    <div class="bg-surface border border-borderSubtle rounded-2xl overflow-hidden shadow-sm">
+                        <div class="px-4 py-2.5 flex items-center justify-between border-b border-borderSubtle" style="background-color: ${cat.bg};">
+                            <div class="flex items-center gap-2 font-bold text-xs sm:text-sm" style="color: ${cat.color};">
+                                <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                                <span>${cat.name}</span>
+                            </div>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/70" style="color: ${cat.color};">${items.length}</span>
+                        </div>
+                        <div class="divide-y divide-borderSubtle">
+                            ${items.length === 0 ? `<p class="p-4 text-xs text-textMuted italic">Nenhum template nesta categoria.</p>` : items.map(t => `
+                                <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-bg/60 transition-colors">
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-semibold text-textMain truncate">${escapeHtml(t.title)}</p>
+                                        <p class="text-xs text-textMuted tabular-nums flex items-center gap-2 mt-0.5">
+                                            <span>${t.startTime || '--:--'}${t.endTime ? ' – ' + t.endTime : ''}</span>
+                                            ${t.notes ? `<span class="truncate opacity-80">• ${escapeHtml(t.notes)}</span>` : ''}
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center gap-1 flex-shrink-0">
+                                        <button onclick="quickAddTemplateToToday('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-primary-soft hover:bg-primary text-primary hover:text-white text-xs font-semibold transition-colors" title="Adicionar ao dia selecionado">
+                                            + Hoje
+                                        </button>
+                                        <button onclick="openTemplateFormModal('${t.id}')" class="p-1.5 rounded-lg text-textMuted hover:text-primary hover:bg-primary-soft" title="Editar template">
+                                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                        <button onclick="deleteTemplate('${t.id}')" class="p-1.5 rounded-lg text-textMuted hover:text-accentCoral hover:bg-accentCoral-soft" title="Excluir template">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSummary() {
+            const weekDates = getWeekDates(state.weekAnchorDate);
+            const firstLabel = weekDates[0].toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+            const lastLabel = weekDates[6].toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+            document.getElementById('week-range-label').textContent = `${firstLabel} – ${lastLabel}`;
+
+            let total = 0;
+            let done = 0;
+            const catTotals = {};
+            CATEGORIES.forEach(c => catTotals[c.id] = { total: 0, done: 0 });
+
+            weekDates.forEach(d => {
+                const iso = getLocalDateISO(d);
+                const tasks = state.days[iso] || [];
+                tasks.forEach(t => {
+                    total++;
+                    if (t.status === 'concluida') done++;
+                    if (!catTotals[t.category]) catTotals[t.category] = { total: 0, done: 0 };
+                    catTotals[t.category].total++;
+                    if (t.status === 'concluida') catTotals[t.category].done++;
+                });
+            });
+
+            const rate = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-done').textContent = done;
+            document.getElementById('stat-rate').textContent = `${rate}%`;
+
+            const catList = document.getElementById('category-stats-list');
+            catList.innerHTML = CATEGORIES.map(cat => {
+                const st = catTotals[cat.id];
+                const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span class="flex items-center gap-1.5" style="color: ${cat.color};">
+                                <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+                                ${cat.name}
+                            </span>
+                            <span class="tabular-nums text-textMuted">${st.done}/${st.total} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-primary-soft rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${cat.color};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== TASK ACTIONS ====================
+        function ensureDayArray(iso) {
+            if (!state.days[iso]) state.days[iso] = [];
+            return state.days[iso];
+        }
+
+        function toggleTaskDone(id) {
+            const tasks = ensureDayArray(state.selectedDate);
+            const t = tasks.find(x => x.id === id);
+            if (!t) return;
+            t.status = t.status === 'concluida' ? 'pendente' : 'concluida';
+            saveState();
+            renderAll();
+        }
+
+        function cycleTaskStatus(id) {
+            const tasks = ensureDayArray(state.selectedDate);
+            const t = tasks.find(x => x.id === id);
+            if (!t) return;
+            const order = ['pendente', 'andamento', 'concluida'];
+            const next = order[(order.indexOf(t.status) + 1) % order.length];
+            t.status = next;
+            saveState();
+            renderAll();
+        }
+
+        function moveTask(index, direction) {
+            const tasks = ensureDayArray(state.selectedDate);
+            const target = index + direction;
+            if (target < 0 || target >= tasks.length) return;
+            [tasks[index], tasks[target]] = [tasks[target], tasks[index]];
+            saveState();
+            renderHoje();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function sortDayByTime() {
+            const tasks = ensureDayArray(state.selectedDate);
+            tasks.sort((a, b) => (a.startTime || '99:99').localeCompare(b.startTime || '99:99'));
+            saveState();
+            renderHoje();
+            if (window.lucide) lucide.createIcons();
+            showToast('Atividades ordenadas por horário!');
+        }
+
+        function deleteTask(id) {
+            const tasks = ensureDayArray(state.selectedDate);
+            state.days[state.selectedDate] = tasks.filter(x => x.id !== id);
+            saveState();
+            renderAll();
+            showToast('Atividade removida.');
+        }
+
+        function quickAddTemplateToToday(templateId) {
+            const tpl = state.templates.find(t => t.id === templateId);
+            if (!tpl) return;
+            ensureDayArray(state.selectedDate).push({
+                id: uid(),
+                title: tpl.title,
+                category: tpl.category,
+                startTime: tpl.startTime,
+                endTime: tpl.endTime,
+                status: 'pendente',
+                notes: tpl.notes || ''
+            });
+            saveState();
+            renderAll();
+            showToast(`"${tpl.title}" adicionado ao dia!`);
+        }
+
+        function applyDayTemplate(dayTemplateId) {
+            const dt = state.dayTemplates.find(d => d.id === dayTemplateId);
+            if (!dt) return;
+            const target = ensureDayArray(state.selectedDate);
+            dt.items.forEach(item => {
+                target.push({
+                    id: uid(),
+                    title: item.title,
+                    category: item.category,
+                    startTime: item.startTime,
+                    endTime: item.endTime,
+                    status: 'pendente',
+                    notes: item.notes || ''
+                });
+            });
+            saveState();
+            switchTab('hoje');
+            showToast(`Template "${dt.name}" aplicado!`);
+        }
+
+        function deleteTemplate(id) {
+            state.templates = state.templates.filter(t => t.id !== id);
+            saveState();
+            renderTemplates();
+            if (window.lucide) lucide.createIcons();
+            showToast('Template excluído.');
+        }
+
+        function deleteDayTemplate(id) {
+            state.dayTemplates = state.dayTemplates.filter(d => d.id !== id);
+            saveState();
+            renderTemplates();
+            if (window.lucide) lucide.createIcons();
+            showToast('Template de dia excluído.');
+        }
+
+        // ==================== MODALS ====================
+        function openModal(html) {
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = html;
+            overlay.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        // 1. Create / Edit Activity Modal
+        function openActivityModal(taskId = null) {
+            const tasks = ensureDayArray(state.selectedDate);
+            const task = taskId ? tasks.find(t => t.id === taskId) : null;
+            const catOptions = CATEGORIES.map(c => `<option value="${c.id}" ${task && task.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('');
+
+            openModal(`
+                <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between">
+                    <h3 class="text-base font-bold text-primary">${task ? 'Editar Atividade' : 'Nova Atividade'}</h3>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="saveActivityForm(event, '${taskId || ''}')" class="p-5 space-y-4 overflow-y-auto">
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Título</label>
+                        <input name="title" required value="${task ? escapeAttr(task.title) : ''}" placeholder="Ex: Leitura e revisão" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Categoria</label>
+                            <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-borderSubtle text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand">${catOptions}</select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Status</label>
+                            <select name="status" class="w-full px-3 py-2.5 rounded-xl border border-borderSubtle text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                                <option value="pendente" ${!task || task.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+                                <option value="andamento" ${task && task.status === 'andamento' ? 'selected' : ''}>Em andamento</option>
+                                <option value="concluida" ${task && task.status === 'concluida' ? 'selected' : ''}>Concluída</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Início</label>
+                            <input type="time" name="startTime" value="${task ? task.startTime : '08:00'}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Término</label>
+                            <input type="time" name="endTime" value="${task ? task.endTime : '09:00'}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Notas rápidas (opcional)</label>
+                        <textarea name="notes" rows="2" placeholder="Detalhes, links ou observações..." class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">${task ? escapeHtml(task.notes) : ''}</textarea>
+                    </div>
+                    <div class="flex gap-2.5 pt-2">
+                        <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold text-textMuted hover:bg-primary-soft">Cancelar</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-light text-white text-sm font-semibold">Salvar</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function saveActivityForm(e, taskId) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const data = {
+                title: fd.get('title').trim(),
+                category: fd.get('category'),
+                status: fd.get('status'),
+                startTime: fd.get('startTime'),
+                endTime: fd.get('endTime'),
+                notes: fd.get('notes').trim()
+            };
+            const tasks = ensureDayArray(state.selectedDate);
+            if (taskId) {
+                const idx = tasks.findIndex(t => t.id === taskId);
+                if (idx !== -1) tasks[idx] = { ...tasks[idx], ...data };
+            } else {
+                tasks.push({ id: uid(), ...data });
+            }
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(taskId ? 'Atividade atualizada!' : 'Atividade adicionada!');
+        }
+
+        // 2. Extra Activity Quick Modal (Pre-checked as Concluída)
+        function openExtraActivityModal() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const catOptions = CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            openModal(`
+                <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between bg-tealBrand-soft/50">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-tealBrand"></i>
+                        <h3 class="text-base font-bold text-primary">Registrar Atividade Extra</h3>
+                    </div>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="saveExtraActivityForm(event)" class="p-5 space-y-4">
+                    <p class="text-xs text-textMuted">Lançamento rápido de algo realizado fora do planejado (já entra como <strong>Concluída</strong>).</p>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">O que você fez?</label>
+                        <input name="title" required autofocus placeholder="Ex: Organização rápida" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Categoria</label>
+                            <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-borderSubtle text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand">${catOptions}</select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Horário</label>
+                            <input type="time" name="startTime" value="${hh}:${mm}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                        </div>
+                    </div>
+                    <div class="flex gap-2.5 pt-1">
+                        <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold text-textMuted hover:bg-primary-soft">Cancelar</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tealBrand hover:bg-tealBrand-dark text-white text-sm font-semibold">Concluir e Salvar</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function saveExtraActivityForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            ensureDayArray(state.selectedDate).push({
+                id: uid(),
+                title: fd.get('title').trim(),
+                category: fd.get('category'),
+                startTime: fd.get('startTime'),
+                endTime: '',
+                status: 'concluida',
+                notes: 'Atividade extra realizada'
+            });
+            saveState();
+            closeModal();
+            renderAll();
+            showToast('Atividade extra registrada!');
+        }
+
+        // 3. Template Picker Modal (Multi-select)
+        function openTemplatePickerModal() {
+            const groupedHtml = CATEGORIES.map(cat => {
+                const items = state.templates.filter(t => t.category === cat.id);
+                if (!items.length) return '';
+                return `
+                    <div class="space-y-1.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider px-1" style="color: ${cat.color};">${cat.name}</p>
+                        ${items.map(t => `
+                            <label class="flex items-center gap-3 p-2.5 rounded-xl border border-borderSubtle hover:bg-primary-soft/50 cursor-pointer transition-colors">
+                                <input type="checkbox" name="tpl" value="${t.id}" class="w-4 h-4 accent-tealBrand rounded">
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-semibold text-textMain truncate">${escapeHtml(t.title)}</p>
+                                    <p class="text-[11px] text-textMuted tabular-nums">${t.startTime || '--:--'}${t.endTime ? ' – ' + t.endTime : ''}</p>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            }).join('');
+
+            openModal(`
+                <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-primary">Adicionar do Template</h3>
+                        <p class="text-xs text-textMuted">Marque uma ou mais atividades para incluir no dia.</p>
+                    </div>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="submitTemplatePicker(event)" class="flex flex-col max-h-[70vh]">
+                    <div class="p-5 space-y-4 overflow-y-auto flex-1">${groupedHtml}</div>
+                    <div class="px-5 py-3.5 border-t border-borderSubtle flex gap-2.5 bg-bg/50">
+                        <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle bg-white text-sm font-semibold text-textMuted">Cancelar</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-light text-white text-sm font-semibold">Adicionar Selecionadas</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function submitTemplatePicker(e) {
+            e.preventDefault();
+            const checked = Array.from(e.target.querySelectorAll('input[name="tpl"]:checked')).map(el => el.value);
+            if (!checked.length) {
+                closeModal();
+                return;
+            }
+            const target = ensureDayArray(state.selectedDate);
+            checked.forEach(tid => {
+                const tpl = state.templates.find(t => t.id === tid);
+                if (tpl) {
+                    target.push({
+                        id: uid(),
+                        title: tpl.title,
+                        category: tpl.category,
+                        startTime: tpl.startTime,
+                        endTime: tpl.endTime,
+                        status: 'pendente',
+                        notes: tpl.notes || ''
+                    });
+                }
+            });
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(`${checked.length} atividade(s) adicionada(s)!`);
+        }
+
+        // 4. Create / Edit Individual Template Modal
+        function openTemplateFormModal(tplId = null) {
+            const tpl = tplId ? state.templates.find(t => t.id === tplId) : null;
+            const catOptions = CATEGORIES.map(c => `<option value="${c.id}" ${tpl && tpl.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('');
+
+            openModal(`
+                <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between">
+                    <h3 class="text-base font-bold text-primary">${tpl ? 'Editar Template' : 'Novo Template'}</h3>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="saveTemplateForm(event, '${tplId || ''}')" class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Nome da Atividade</label>
+                        <input name="title" required value="${tpl ? escapeAttr(tpl.title) : ''}" placeholder="Ex: Leitura de artigo" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Categoria</label>
+                        <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-borderSubtle text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand">${catOptions}</select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Início sugerido</label>
+                            <input type="time" name="startTime" value="${tpl ? tpl.startTime : '14:00'}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-textMuted mb-1">Término sugerido</label>
+                            <input type="time" name="endTime" value="${tpl ? tpl.endTime : '15:30'}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Notas padrão</label>
+                        <input name="notes" value="${tpl ? escapeAttr(tpl.notes || '') : ''}" placeholder="Opcional" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div class="flex gap-2.5 pt-2">
+                        <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold text-textMuted">Cancelar</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold">Salvar Template</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function saveTemplateForm(e, tplId) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const data = {
+                title: fd.get('title').trim(),
+                category: fd.get('category'),
+                startTime: fd.get('startTime'),
+                endTime: fd.get('endTime'),
+                notes: fd.get('notes').trim()
+            };
+            if (tplId) {
+                const idx = state.templates.findIndex(t => t.id === tplId);
+                if (idx !== -1) state.templates[idx] = { ...state.templates[idx], ...data };
+            } else {
+                state.templates.push({ id: uid(), ...data });
+            }
+            saveState();
+            closeModal();
+            renderTemplates();
+            if (window.lucide) lucide.createIcons();
+            showToast('Template salvo!');
+        }
+
+        // 5. Save Current Day as Day Template
+        function openSaveDayTemplateModal() {
+            const tasks = state.days[state.selectedDate] || [];
+            if (!tasks.length) {
+                showToast('Adicione atividades ao dia antes de salvá-lo!');
+                return;
+            }
+            openModal(`
+                <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between">
+                    <h3 class="text-base font-bold text-primary">Salvar Dia como Template</h3>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-primary-soft text-textMuted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="saveDayTemplateForm(event)" class="p-5 space-y-4">
+                    <p class="text-xs text-textMuted">As <strong>${tasks.length}</strong> atividades de hoje serão salvas para você reaplicar em qualquer data com 1 clique.</p>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Nome do Template de Dia</label>
+                        <input name="name" required placeholder="Ex: Dia de Foco" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-textMuted mb-1">Descrição curta</label>
+                        <input name="description" placeholder="Opcional" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle text-sm focus:outline-none focus:ring-2 focus:ring-tealBrand">
+                    </div>
+                    <div class="flex gap-2.5 pt-2">
+                        <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold text-textMuted">Cancelar</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tealBrand text-white text-sm font-semibold">Salvar Template</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function saveDayTemplateForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const tasks = state.days[state.selectedDate] || [];
+            state.dayTemplates.push({
+                id: uid(),
+                name: fd.get('name').trim(),
+                description: fd.get('description').trim(),
+                items: tasks.map(t => ({
+                    title: t.title,
+                    category: t.category,
+                    startTime: t.startTime,
+                    endTime: t.endTime,
+                    notes: t.notes || ''
+                }))
+            });
+            saveState();
+            closeModal();
+            renderTemplates();
+            if (window.lucide) lucide.createIcons();
+            showToast('Template de dia salvo!');
+        }
+
+        // 6. Reset Confirmation Modal (No native confirm/alert)
+        function openResetConfirmModal() {
+            openModal(`
+                <div class="p-6 text-center space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-accentCoral-soft text-accentCoral mx-auto flex items-center justify-center">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-primary">Restaurar dados padrão?</h3>
+                        <p class="text-xs text-textMuted mt-1">Isso apagará suas atividades personalizadas e voltará aos templates iniciais.</p>
+                    </div>
+                    <div class="flex gap-2.5">
+                        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-borderSubtle text-sm font-semibold text-textMuted">Cancelar</button>
+                        <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-xl bg-accentCoral text-white text-sm font-semibold">Restaurar</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            seedInitialData();
+            closeModal();
+            renderAll();
+            showToast('Dados restaurados para o padrão!');
+        }
+
+        // ==================== BACKUP JSON ====================
+        function exportDataJSON() {
+            const payload = JSON.stringify({
+                days: state.days,
+                templates: state.templates,
+                dayTemplates: state.dayTemplates,
+                exportedAt: new Date().toISOString()
+            }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rotina-backup-${getLocalDateISO(new Date())}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON exportado!');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.days) state.days = parsed.days;
+                    if (parsed.templates) state.templates = parsed.templates;
+                    if (parsed.dayTemplates) state.dayTemplates = parsed.dayTemplates;
+                    saveState();
+                    renderAll();
+                    showToast('Backup importado com sucesso!');
+                } catch (err) {
+                    showToast('Arquivo JSON inválido.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== UTILS ====================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+        function escapeAttr(str) {
+            return escapeHtml(str);
+        }
+
+        // ==================== INIT ====================
+        window.onload = function () {
+            loadState();
+            switchTab('hoje');
+        };
+    </script>
+</body>
+</html>
